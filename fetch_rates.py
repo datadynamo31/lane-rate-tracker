@@ -67,12 +67,10 @@ try:
                 "run_id": run_id,
                 "lane_id": lane["lane_id"],
                 "courier_name": c.get("courier_name"),
-                "service_type": "surface",
+                "rate_amount": float(rate),
+                "currency": "INR",
                 "weight_kg": WEIGHT,
-                "rate_per_kg": float(rate) / WEIGHT,
-                "total_rate": float(rate),
-                "is_cod": False,
-                "estimated_days": days,
+                "delivery_days": days,
             })
         print(lane["origin_city"], "->", lane["destination_city"], len(companies))
 
