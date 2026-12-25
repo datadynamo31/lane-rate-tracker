@@ -12,9 +12,12 @@ def req(url, method="GET", body=None, headers=None):
     r.add_header("Content-Type", "application/json")
     for k, v in (headers or {}).items():
         r.add_header(k, v)
-    with urllib.request.urlopen(r, timeout=60) as resp:
-        text = resp.read().decode()
-        return json.loads(text) if text else None
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            text = resp.read().decode()
+            return json.loads(text) if text else None
+    except urllib.error.HTTPError as e:
+        raise Exception(f"HTTP {e.code}: {e.read().decode()}")
 
 def sb(path, method="GET", body=None, prefer=None):
     h = {"apikey": SB_KEY}
