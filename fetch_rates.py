@@ -71,7 +71,7 @@ try:
                 "weight_kg": WEIGHT,
                 "rate_per_kg": float(rate) / WEIGHT,
                 "total_rate": float(rate),
-                "cod": False,
+                "is_cod": False,
                 "estimated_days": days,
             })
         print(lane["origin_city"], "->", lane["destination_city"], len(companies))
